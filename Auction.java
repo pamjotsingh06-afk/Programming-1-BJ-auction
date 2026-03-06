@@ -42,7 +42,22 @@ public class Auction
             System.out.println(aLot.toString());
         }
     }
-    
+    public void close()
+    {
+        for(Lot aLot : listOfLots) {
+            Bid highest = aLot.getHighestBid();
+            if(highest == null){
+                System.out.println("No bid for this lot");
+                
+            }else{
+                System.out.println
+                ("The successful bidder is " + aLot.getHighestBid().getBidder());
+                System.out.println("teh bid is " + aLot.getHighestBid().getValue());
+            }
+            
+            System.out.println(aLot.toString());
+        }
+    }
     /**
      * Make a bid for a lot.
      * A message is printed indicating whether the bid is successful or not.
@@ -55,8 +70,7 @@ public class Auction
     {
         Lot selectedLot = getLot(lotNumber);
         if(selectedLot != null) {
-            Bid aBid = new Bid(bidder, value);
-            boolean successful = selectedLot.bidFor(aBid);
+            boolean successful = selectedLot.bidFor(new Bid(bidder,value));
             if(successful) {
                 System.out.println("The bid for lot number " +
                                    lotNumber + " was successful.");
